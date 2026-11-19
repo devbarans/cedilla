@@ -32,8 +32,8 @@ public enum Cedilla {
         /// `u` → `ü`
         public static let u = Letters(rawValue: 1 << 5)
 
-        /// The letters Apple's Vision OCR loses. It keeps `ç`, `ö` and `ü`,
-        /// so restoring only these avoids second-guessing correct output.
+        /// The letters Apple's Vision OCR never produces. Vision usually keeps
+        /// `ç`, `ö` and `ü` but can drop them; use `.all` to cover that too.
         public static let ocr: Letters = [.g, .i, .s]
         /// All six letters, for text typed without Turkish characters.
         public static let all: Letters = [.c, .g, .i, .o, .s, .u]

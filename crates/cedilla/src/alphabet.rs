@@ -82,8 +82,9 @@ impl Letters {
     pub const NONE: Letters = Letters(0);
     /// All six letters: use for text typed without Turkish characters.
     pub const ALL: Letters = Letters(0b11_1111);
-    /// `ğ`, `ı`/`İ` and `ş`: the letters Apple's Vision OCR collapses while it
-    /// keeps `ç`, `ö` and `ü`.
+    /// `ğ`, `ı`/`İ` and `ş`: the letters Apple's Vision OCR never produces.
+    /// Vision usually keeps `ç`, `ö` and `ü` but can drop them; use
+    /// [`Letters::ALL`] to cover that as well.
     pub const OCR: Letters = Letters(0b01_0110);
 
     #[inline]

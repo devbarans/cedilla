@@ -64,8 +64,13 @@ Add the package in Xcode (**File → Add Package Dependencies…**) with the URL
 ```swift
 import Cedilla
 
-// Vision OCR output: restore only the letters Vision loses.
-let text = Cedilla.restore(recognizedText, letters: .ocr)
+// Vision OCR output. Vision always loses ş, ğ and ı/İ and sometimes drops
+// ç, ö and ü too, so restoring all six letters is the safer default.
+// Letters Vision did return with a diacritic are always kept.
+let text = Cedilla.restore(recognizedText, letters: .all)
+
+// Only the three letters Vision never produces.
+let minimal = Cedilla.restore(recognizedText, letters: .ocr)
 
 // Text typed without Turkish characters.
 let typed = Cedilla.restore("Ogrenci belgesi", letters: .all)   // "Öğrenci belgesi"
