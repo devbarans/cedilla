@@ -1,0 +1,17 @@
+[package]
+name = "cedilla"
+description = "Fast on-device restoration of Turkish letters (ç, ğ, ı, İ, ö, ş, ü) in text that lost them."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+
+[features]
+default = ["embedded-model"]
+# Compiles the Turkish model into the library so `Restorer::turkish()` works
+# without loading a file. Disable it when the host app ships the model as a
+# resource (smaller binaries, model updates without a rebuild).
+embedded-model = []
+
+[dependencies]
