@@ -1,0 +1,16 @@
+[package]
+name = "cedilla-train"
+description = "Trains, evaluates and benchmarks Cedilla models."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "cedilla-train"
+path = "src/main.rs"
+
+[dependencies]
+cedilla = { path = "../cedilla", default-features = false }
