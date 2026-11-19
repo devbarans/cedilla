@@ -1,0 +1,16 @@
+[package]
+name = "cedilla-ffi"
+description = "C ABI for Cedilla, used by the Swift package."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "cedilla_ffi"
+crate-type = ["staticlib"]
+
+[dependencies]
+cedilla = { path = "../cedilla" }
