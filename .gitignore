@@ -1,0 +1,17 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Build intermediates
+/build/
+
+# Training corpora are downloaded, never committed
+/corpus/
+
+# macOS
+.DS_Store
