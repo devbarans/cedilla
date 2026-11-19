@@ -1,0 +1,4 @@
+module CedillaCore {
+    header "cedilla.h"
+    export *
+}
