@@ -120,11 +120,16 @@ fn render(target: Target, ch: char, upper: bool, alt: bool) -> char {
             _ => ch,
         },
         _ if !alt => ch,
-        Target::C => if upper { 'Ç' } else { 'ç' },
-        Target::G => if upper { 'Ğ' } else { 'ğ' },
-        Target::O => if upper { 'Ö' } else { 'ö' },
-        Target::S => if upper { 'Ş' } else { 'ş' },
-        Target::U => if upper { 'Ü' } else { 'ü' },
+        Target::C if upper => 'Ç',
+        Target::C => 'ç',
+        Target::G if upper => 'Ğ',
+        Target::G => 'ğ',
+        Target::O if upper => 'Ö',
+        Target::O => 'ö',
+        Target::S if upper => 'Ş',
+        Target::S => 'ş',
+        Target::U if upper => 'Ü',
+        Target::U => 'ü',
     }
 }
 

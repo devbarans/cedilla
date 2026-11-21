@@ -86,9 +86,7 @@ fn empty_and_untouched_inputs() {
 
 #[test]
 fn safe_to_share_between_threads() {
-    let handles: Vec<_> = (0..8)
-        .map(|_| std::thread::spawn(|| ocr("Kirsehir'de yasiyor")))
-        .collect();
+    let handles: Vec<_> = (0..8).map(|_| std::thread::spawn(|| ocr("Kirsehir'de yasiyor"))).collect();
     for handle in handles {
         assert_eq!(handle.join().unwrap(), "Kırşehir'de yaşıyor");
     }

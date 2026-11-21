@@ -81,10 +81,9 @@ pub fn train(samples: &[Sample], options: &Options) -> (Vec<u64>, Report) {
             for &(index, target, alt, harmony) in &sample.targets {
                 let window = Window::around(&sample.exact, &sample.folded, index as usize, harmony);
                 let key = encode(target, shape, &window);
-                let counter = counts.entry(key).or_insert_with(|| Counter {
-                    counts: [0, 0],
-                    fallback: fallback(&kept, target, &window, shape),
-                });
+                let counter = counts
+                    .entry(key)
+                    .or_insert_with(|| Counter { counts: [0, 0], fallback: fallback(&kept, target, &window, shape) });
                 counter.counts[alt as usize] += 1;
             }
         }
@@ -115,9 +114,6 @@ pub fn train(samples: &[Sample], options: &Options) -> (Vec<u64>, Report) {
         );
     }
 
-    let entries = kept
-        .into_iter()
-        .map(|(key, decision)| if decision { key | LABEL_BIT } else { key })
-        .collect();
+    let entries = kept.into_iter().map(|(key, decision)| if decision { key | LABEL_BIT } else { key }).collect();
     (entries, Report { positions, kept_per_shape })
 }

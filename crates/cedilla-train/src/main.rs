@@ -158,7 +158,11 @@ fn run_bench(args: &Args) -> Result<(), String> {
     }
     let seconds = started.elapsed().as_secs_f64();
     let per_page = seconds / rounds as f64 / (chars as f64 / 3_000.0);
-    println!("model              {} contexts, {:.2} MB", restorer.model().len(), restorer.model().byte_len() as f64 / 1e6);
+    println!(
+        "model              {} contexts, {:.2} MB",
+        restorer.model().len(),
+        restorer.model().byte_len() as f64 / 1e6
+    );
     println!("input              {chars} chars x {rounds} rounds");
     println!("throughput         {:.1} M chars/s", (chars * rounds) as f64 / seconds / 1e6);
     println!("per 3,000-char page {:.3} ms", per_page * 1000.0);

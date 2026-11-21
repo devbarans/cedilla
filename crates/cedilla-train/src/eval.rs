@@ -64,12 +64,20 @@ impl Score {
         ratio(self.baseline_words_correct, self.words)
     }
     pub fn chars_per_second(&self) -> f64 {
-        if self.seconds > 0.0 { self.chars as f64 / self.seconds } else { 0.0 }
+        if self.seconds > 0.0 {
+            self.chars as f64 / self.seconds
+        } else {
+            0.0
+        }
     }
 }
 
 fn ratio(a: u64, b: u64) -> f64 {
-    if b == 0 { 0.0 } else { a as f64 / b as f64 }
+    if b == 0 {
+        0.0
+    } else {
+        a as f64 / b as f64
+    }
 }
 
 /// Scores restoration of `letters` on sentences that contain correct Turkish.
