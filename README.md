@@ -2,7 +2,7 @@
 
 Fast, on-device restoration of Turkish letters: `ç ğ ı İ ö ş ü`.
 
-Apple's Vision text recognizer has no Turkish model. It reads Turkish text well but returns `s`, `g` and `i`/`I` for `ş`, `ğ` and `ı`/`İ`, so a scanned "Kırşehir" comes back as "Kirsehir". Cedilla puts those letters back. It also restores text typed on keyboards without Turkish characters.
+Apple's Vision text recognizer had no Turkish model before iOS 26. Its Latin model reads Turkish text well but returns `s`, `g` and `i`/`I` for `ş`, `ğ` and `ı`/`İ`, so a scanned "Kırşehir" comes back as "Kirsehir"; the Turkish model of iOS 26 still drops some of these letters and mixes up `ı` and `i` in capitals. Cedilla puts those letters back. It also restores text typed on keyboards without Turkish characters.
 
 ```
 Kirsehir'de yasiyor                           →  Kırşehir'de yaşıyor
